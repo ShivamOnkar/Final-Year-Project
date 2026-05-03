@@ -1,0 +1,34 @@
+# Install backend dependencies:
+    cd backend
+    npm install
+# Seed the database:
+    npm run seed
+# Start backend:
+    npm run dev
+
+# Install frontend dependencies (in new terminal):
+    cd frontend
+    npm install
+# Start frontend:
+    npm start  // npm install react@18 react-dom@18
+
+# Login with demo credentials:
+    Admin: admin@traffic.com / admin123
+    Officer: john@traffic.com / officer123
+    Viewer: viewer@traffic.com / viewer123
+
+
+# Terminal 1: Backend
+cd backend && npm run dev
+
+# Terminal 2: Frontend  
+cd frontend && npm start
+
+# Terminal 3-5: AI Services
+cd ai-services
+uvicorn helmet-service.main:app --port 8001
+uvicorn triple-ride-service.main:app --port 8002
+uvicorn anpr-service.main:app --port 8003
+
+# Terminal 6: Orchestrator
+python orchestrator/main.py --source demo.mp4 --camera-id CAM01
